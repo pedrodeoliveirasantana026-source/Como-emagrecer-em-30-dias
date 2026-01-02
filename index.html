@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-book Emagrecimento Premium - R$39,90</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+body {background:#fefefe;color:#333;line-height:1.6;}
+a {text-decoration:none;color:inherit;}
+
+/* HEADER */
+header {
+  background: linear-gradient(90deg,#ff6b6b,#ff8787);
+  color:white;text-align:center;padding:80px 20px;position:relative;overflow:hidden;
+}
+header h1 {font-size:3em;margin-bottom:15px;opacity:0;transform:translateY(-50px);}
+header p {font-size:1.2em;margin-bottom:20px;opacity:0;transform:translateY(-50px);}
+.price-tag {font-size:2.5em;font-weight:bold;color:#fff200;margin-bottom:15px;}
+.btn-comprar {display:inline-block;background:#1dd1a1;color:white;padding:20px 50px;font-size:1.5em;border-radius:50px;transition:all 0.3s ease;box-shadow:0 5px 20px rgba(0,0,0,0.3);opacity:0;transform:translateY(-50px);}
+.btn-comprar:hover {transform:scale(1.1);background:#10ac84;}
+.countdown {text-align:center;font-size:2em;color:#ffeb3b;margin-top:20px;opacity:0;transform:translateY(-50px);}
+
+/* SEÇÕES */
+section {padding:60px 20px;max-width:1000px;margin:0 auto;opacity:0;transform:translateY(50px);transition:all 1s ease-out;}
+section h2 {text-align:center;margin-bottom:40px;font-size:2.5em;color:#ff6b6b;position:relative;}
+
+/* SLIDER ANTES/DEPOIS PREMIUM */
+.before-after-container {position:relative;max-width:800px;margin:0 auto 60px;overflow:hidden;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.3);user-select:none;}
+.before-img,.after-img {display:block;width:100%;height:auto;}
+.after-overlay {position:absolute;top:0;left:0;width:50%;overflow:hidden;}
+.after-overlay img {display:block;width:100%;height:auto;}
+.slider-handle {position:absolute;top:0;left:50%;transform:translateX(-50%);width:6px;height:100%;background:#1dd1a1;cursor:ew-resize;z-index:2;}
+
+/* DEPOIMENTOS */
+.depoimentos {display:flex;flex-direction:column;gap:20px;text-align:center;}
+.depoimento {background:white;padding:30px;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.1);transition:all 0.3s ease;}
+.depoimento:hover {transform:translateY(-5px);}
+
+/* SELOS E BONUS */
+.bonus-container {display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-top:40px;}
+.bonus-item {background:#ff6b6b;color:white;padding:20px 30px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.2);font-weight:bold;transition:all 0.3s ease;}
+.bonus-item:hover {transform:translateY(-5px);}
+
+/* FOOTER */
+footer {background:#333;color:white;text-align:center;padding:40px 20px;margin-top:40px;}
+
+@media(max-width:768px){
+  header h1{font-size:2.2em;}
+  section h2{font-size:2em;}
+  .btn-comprar{padding:15px 40px;font-size:1.2em;}
+  .countdown{font-size:1.5em;}
+  .bonus-item{font-size:0.9em;padding:15px 20px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Transforme Seu Corpo!</h1>
+  <p>Descubra o método comprovado de emagrecimento rápido e saudável</p>
+  <div class="price-tag">R$39,90</div>
+  <a href="https://pay.kiwify.com.br/tiFaLSR" target="_blank" class="btn-comprar">Comprar Agora</a>
+  <div class="countdown" id="countdown"></div>
+</header>
+
+<section>
+  <h2>Antes e Depois</h2>
+  <div class="before-after-container" id="beforeAfter">
+    <img src="https://via.placeholder.com/800x500?text=Antes" alt="Antes" class="before-img">
+    <div class="after-overlay" id="afterOverlay">
+      <img src="https://via.placeholder.com/800x500?text=Depois" alt="Depois" class="after-img">
+    </div>
+    <div class="slider-handle" id="handle"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Depoimentos</h2>
+  <div class="depoimentos">
+    <div class="depoimento">
+      <p>"Segui o método e perdi 10kg em 2 meses! Super recomendo!"</p>
+      <strong>- Ana P.</strong>
+    </div>
+    <div class="depoimento">
+      <p>"Nunca imaginei que emagrecer pudesse ser tão simples e saudável!"</p>
+      <strong>- Lucas M.</strong>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Bônus Exclusivos</h2>
+  <div class="bonus-container">
+    <div class="bonus-item">Guia de Alimentação Rápida</div>
+    <div class="bonus-item">Treinos de 15 Minutos</div>
+    <div class="bonus-item">Checklist de Hábitos Saudáveis</div>
+  </div>
+</section>
+
+<section>
+  <h2>Garanta Seu E-book</h2>
+  <p>Aprenda passo a passo como emagrecer de forma saudável e duradoura.</p>
+  <a href="https://pay.kiwify.com.br/tiFaLSR" target="_blank" class="btn-comprar">Comprar Agora - R$39,90</a>
+</section>
+
+<footer>
+  <p>© 2026 - Método de Emagrecimento. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+// SLIDER ARRASTÁVEL
+const container = document.getElementById('beforeAfter');
+const overlay = document.getElementById('afterOverlay');
+const handle = document.getElementById('handle');
+let isDragging = false;
+const startDrag = (e)=>{isDragging=true;container.classList.add('dragging');}
+const stopDrag = ()=>{isDragging=false;container.classList.remove('dragging');}
+const doDrag = (e)=>{
+  if(!isDragging) return;
+  let x = e.clientX || e.touches[0].clientX;
+  let rect = container.getBoundingClientRect();
+  let offsetX = x - rect.left;
+  if(offsetX <0) offsetX=0;
+  if(offsetX>rect.width) offsetX=rect.width;
+  let percent=(offsetX/rect.width)*100;
+  overlay.style.width=percent+'%';
+  handle.style.left=percent+'%';
+}
+handle.addEventListener('mousedown', startDrag);
+handle.addEventListener('touchstart', startDrag);
+window.addEventListener('mouseup', stopDrag);
+window.addEventListener('touchend', stopDrag);
+window.addEventListener('mousemove', doDrag);
+window.addEventListener('touchmove', doDrag);
+
+// ANIMAÇÃO DE SCROLL
+const sections=document.querySelectorAll('header, section');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity='1';
+      entry.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.2});
+sections.forEach(section=>observer.observe(section));
+
+// CONTAGEM REGRESSIVA DE 24 HORAS
+const countdown=document.getElementById('countdown');
+let endTime=new Date().getTime()+24*60*60*1000; 
+setInterval(()=>{
+  let now=new Date().getTime();
+  let distance=endTime-now;
+  let h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  let m=Math.floor((distance%(1000*60*60))/(1000*60));
+  let s=Math.floor((distance%(1000*60))/1000);
+  countdown.innerHTML=`Oferta termina em ${h}h ${m}m ${s}s`;
+},1000);
+</script>
+
+</body>
+</html>
